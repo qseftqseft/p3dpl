@@ -1,0 +1,27 @@
+set(_a, 4)
+dump(add(add(1, 2), _a))
+end
+
+
+set(_a, 0)
+set(_a, add(1, _a))
+set(_a, add(1, _a))
+set(_a, add(1, _a))
+dump(_a)
+
+
+
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jmp(:loop)
+end
+
+
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jne(_a, 5, :loop)
+end
