@@ -39,36 +39,8 @@
         $func = $out[0];
         $args = chop($out[1], ")");
         
-        
-        switch($func){
-            case "add":
-                $outp = array_sum(evalArgs($args));
-                break;
-            case "dump":
-                var_dump(evalArgs($args));
-                break;
-            case "set":
-                $iargs = arrayArgs($args);
-                $var = $iargs[0];
-                array_splice($iargs, 0, 1);
-                $GLOBALS['vars'][$var] = resultArgs($iargs)[0];
-                break;
-            case "jmp":
-                $GLOBALS['programCounter'] = evalArgs($args)[0];
-                break;
-            case "je":
-                $iargs = arrayArgs($args);
-                if(evalLine($iargs[0]) == evalLine($iargs[1])) {
-                    $GLOBALS['programCounter'] = evalLine($iargs[2]);
-                }
-                break;
-            case "jne":
-                $iargs = arrayArgs($args);
-                if(evalLine($iargs[0]) != evalLine($iargs[1])) {
-                    $GLOBALS['programCounter'] = evalLine($iargs[2]);
-                }
-                break;
-        }
+        //runs function
+        include "functions/$func.php";
         
         return  $outp;
     }
