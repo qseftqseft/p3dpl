@@ -21,13 +21,14 @@
             $labels[$line] = $i-1;
             array_splice($file, $i, 1);
         }
+        elseif((strlen($line) > 1 and substr(trim($file[$i]), 0, 2) == "//")or trim($file[$i]) == ""){
+            array_splice($file, $i, 1);
+        }
     }
     
-    //run transpilation
     for($programCounter = 0; $programCounter < count($file); $programCounter++) {
         evalLine($file[$programCounter]);
     }
-    //var_dump($file);
     
     
     

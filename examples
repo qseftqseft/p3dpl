@@ -11,6 +11,7 @@ dump(_a)
 end
 
 
+//prints increasing numbers in a loop
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -18,10 +19,79 @@ set(_a, 0)
     jmp(:loop)
 end
 
-
+//prints 1 to 5
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
     dump(_a)
     jne(_a, 5, :loop)
+    je(_a, 5, :end)
+:end
 end
+
+//prints 1 to 6
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jg(_a, 5, :end)
+    jmp(:loop)
+:end
+end
+
+//prints 1 to 5
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jge(_a, 5, :end)
+    jmp(:loop)
+:end
+end
+
+//prints 1 to 5
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jl(_a, 5, :loop)
+    jmp(:end)
+:end
+end
+
+//prints 1 to 6
+set(_a, 0)
+:loop
+    set(_a, add(1, _a))
+    dump(_a)
+    jle(_a, 5, :loop)
+    jmp(:end)
+:end
+end
+
+
+//prints 0
+dump(subtract(5, 3, 2))
+end
+
+//prints 30
+dump(multiply(5, 3, 2))
+end
+
+//prints 0.8333...
+dump(divide(5, 3, 2))
+end
+
+
+
+
+//factorial, prints 120
+set(_fac, 5)
+set(_result, 1)
+:loop
+    set(_result, multiply(_result, _fac))
+    set(_fac, subtract(_fac, 1))
+    jg(_fac, 1, :loop)
+dump(_result)
+end
+
