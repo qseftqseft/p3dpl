@@ -1,0 +1,60 @@
+Basic syntax
+Everything in this language is written in prefix notation as '<function>(<arguments>)'. The arguments are written as '<argument1>, <argument2>, ...'. Printing to console at compile-time can be achived with 'dump(<what to dump>)'. All programs must end with 'end'.
+Example: 
+´´´
+dump(add(1, 2))
+end
+´´´
+
+Comments
+A line is commented out when it begins with '//';
+
+Variables
+Variables can be created and/or set with 'set(_<variable>, <number>)'. When a variable is used in a built-in function, it is passed as just a number. They all begin with '_'.
+
+Labels
+A label is a constant variable, containing the number of the line. They are written as ':<label name>'. They can be jumped to with jumps.
+
+Jumps
+Jumps are split into two categories: an unconditional jump and conditional jumps. An unconditional jump can be performed with 'jmp(:<label name>)'. Conditional jumps are written as 'je(<number>, <equal number>, :<label name>)', 'jne(<number>, <not equal number>, :<label name>)', 'jg(<number>, <greater number>, :<label name>)', 'jge(<number>, <greater or equal number>, :<label name>)', 'jl(<number>, <smaller number>, :<label name>)' and 'jle(<number>, <smaller or equal number>, :<label name>)'. 'ret()' reverses the last performed jump.
+
+Functions
+All functions are just labels, ended with 'endfunc()'. They must be placed in front of all other code. A function can be called with 'func(:<label name>)'.
+
+
+Example program: 
+´´´
+//the factorial function, called three times
+:factorial
+
+set(_fac, -1)
+jl(_fac, 0, :start)
+
+:fac
+set(_result, 1)
+:loop
+    set(_result, multiply(_result, _fac))
+    set(_fac, subtract(_fac, 1))
+    jg(_fac, 1, :loop)
+dump(_result)
+endfunc()
+
+
+:start
+
+:case_1
+set(_fac, 5)
+func(:fac)
+
+
+:case_2
+set(_fac, 10)
+func(:fac)
+
+
+:case_3
+set(_fac, 15)
+func(:fac)
+end
+´´´
+

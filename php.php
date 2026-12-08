@@ -1,20 +1,22 @@
 <?php
-    $file = [];
-    /*$line = "";
-    while($line != "end") {
-        if(trim($line) != "") {
-            array_push($file, $line);
-        }
+    if(count($argv) > 1) {
+        $myfile = fopen("$argv[1]", "r");
+        $file = fread($myfile, filesize("$argv[1]"));
+        fclose($myfile);
         
-        $line = trim(fgets(STDIN));
-    }*/
-    
-    $myfile = fopen("examples.3dpl", "r");
-    $file = fread($myfile, filesize("examples.3dpl"));
-    fclose($myfile);
-    
-    $file = preg_split("/\r\n|\n|\r/", $file);
-    
+        $file = preg_split("/\r\n|\n|\r/", $file);
+    }
+    else{
+        echo "3DPL interactive shell\nEnter your program line by line, then end it with 'end'\n";
+        $file = [];
+        $line = "";
+        while($line != "end") {
+            if(trim($line) != "") {
+                array_push($file, $line);
+            }
+            $line = trim(fgets(STDIN));
+        }
+    }
     $file = labelChooser($file);
     
     
@@ -26,6 +28,7 @@
     
     $vars = [];
     $labels = [];
+    $jumps = [];
     
     //find labels
     for($i = 0; $i < count($file); $i++) {
@@ -50,7 +53,6 @@
     for($programCounter = 0; $programCounter < count($file); $programCounter++) {
         evalLine($file[$programCounter]);
     }
-    
     
     
     function evalFunc($inp) {
@@ -142,7 +144,7 @@
     }
     
     function labelChooser($file){
-        if(array_count_values($file)['end'] > 1) {
+        if(isset(array_count_values($file)['end']) and array_count_values($file)['end'] > 1) {
             $filestr = implode("\n", $file);
             $fileend = explode("\nend\n", $filestr);
             
@@ -172,11 +174,19 @@
             return $file;
             
         }
-        elseif (array_count_values($file)['end'] == 1) {
+        elseif (isset(array_count_values($file)['end']) and array_count_values($file)['end'] == 1) {
             return array_diff($file, array("end"));
         }
         else {
             return $file;
         }
     }
+    function logJump(){
+        array_push($GLOBALS['jumps'], $GLOBALS['programCounter']);
+    }
+    
+    
+    
+    
+    
 ?>
