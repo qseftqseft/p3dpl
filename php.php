@@ -1,13 +1,26 @@
 <?php
     $file = [];
-    $line = "";
+    /*$line = "";
     while($line != "end") {
         if(trim($line) != "") {
             array_push($file, $line);
         }
         
         $line = trim(fgets(STDIN));
-    }
+    }*/
+    
+    $myfile = fopen("examples.3dpl", "r");
+    $file = fread($myfile, filesize("examples.3dpl"));
+    fclose($myfile);
+    
+    $file = preg_split("/\r\n|\n|\r/", $file);
+    
+    $file = labelChooser($file);
+    
+    
+    
+    
+    
     
     
     
@@ -20,12 +33,20 @@
         if(strlen($line) > 0 and $line[0] == ":"){
             $labels[$line] = $i-1;
             array_splice($file, $i, 1);
+            $i--;
         }
-        elseif((strlen($line) > 1 and substr(trim($file[$i]), 0, 2) == "//")or trim($file[$i]) == ""){
+        elseif((strlen($line) > 1 and substr(trim($file[$i]), 0, 2) == "//") or trim($file[$i]) == ""){
             array_splice($file, $i, 1);
+            $i--;
         }
+        
     }
     
+    
+    
+    
+    
+    //run
     for($programCounter = 0; $programCounter < count($file); $programCounter++) {
         evalLine($file[$programCounter]);
     }
@@ -118,5 +139,44 @@
         }
         
         return  $outp;
+    }
+    
+    function labelChooser($file){
+        if(array_count_values($file)['end'] > 1) {
+            $filestr = implode("\n", $file);
+            $fileend = explode("\nend\n", $filestr);
+            
+            echo "available starts: \n";
+            for($i = 0; $i < count($fileend)-1; $i++){
+                $cur = preg_split("/\r\n|\n|\r/", $fileend[$i]);
+                $label = "";
+                
+                for($j = 0; $j < count($cur); $j++){
+                    if(strlen($cur[$j]) > 0 and $cur[$j][0] == ":"){
+                        $label = $cur[$j];
+                        $j = count($cur);
+                    }
+                }
+                
+                echo "[" . ($i+1) . "] - " . $label . "\n";
+            }
+            
+            $inp = "";
+            while(!(is_numeric($inp) and $inp > 0 and $inp < count($fileend))){
+                echo "enter label number: \n";
+                $inp = trim(fgets(STDIN));
+                
+            }
+            $file = preg_split("/\r\n|\n|\r/", $fileend[$inp-1]);
+            
+            return $file;
+            
+        }
+        elseif (array_count_values($file)['end'] == 1) {
+            return array_diff($file, array("end"));
+        }
+        else {
+            return $file;
+        }
     }
 ?>

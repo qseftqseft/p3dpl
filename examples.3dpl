@@ -1,8 +1,12 @@
+//prints 7
+:add_test
 set(_a, 4)
-dump(add(add(1, 2), _a))
+dump(add(1, 2, _a))
 end
 
 
+//prints 3
+:add_var_test
 set(_a, 0)
 set(_a, add(1, _a))
 set(_a, add(1, _a))
@@ -12,6 +16,7 @@ end
 
 
 //prints increasing numbers in a loop
+:jump_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -20,6 +25,7 @@ set(_a, 0)
 end
 
 //prints 1 to 5
+:jump_if_not_equal_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -30,16 +36,17 @@ set(_a, 0)
 end
 
 //prints 1 to 6
+:jump_if_greater_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
     dump(_a)
     jg(_a, 5, :end)
     jmp(:loop)
-:end
 end
 
 //prints 1 to 5
+:jump_if_greater_or_equal_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -50,6 +57,7 @@ set(_a, 0)
 end
 
 //prints 1 to 5
+:jump_if_less_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -60,6 +68,7 @@ set(_a, 0)
 end
 
 //prints 1 to 6
+:jump_if_less_or_equal_test
 set(_a, 0)
 :loop
     set(_a, add(1, _a))
@@ -71,21 +80,26 @@ end
 
 
 //prints 0
+:subtract_test
 dump(subtract(5, 3, 2))
 end
 
 //prints 30
+:multiply_test
 dump(multiply(5, 3, 2))
 end
 
 //prints 0.8333...
+:divide_test
 dump(divide(5, 3, 2))
 end
 
 
 
 
+
 //factorial, prints 120
+:factorial_test
 set(_fac, 5)
 set(_result, 1)
 :loop
